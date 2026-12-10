@@ -1,0 +1,20 @@
+name: Import verified dashboard source
+on:
+  push:
+    paths: ['.github/workflows/pages.yml']
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Import the project directory from the release
+        run: |
+          set -euo pipefail
+          unzip -q Deposit_Pricing_Project.zip 'project/*' -d "$RUNNER_TEMP/deposit-release"
+          rsync -a --exclude='/.github/' "$RUNNER_TEMP/deposit-release/project/" ./
+          git rm -- Deposit_Pricing_Project.zip
+          git add -- .
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Import verified dashboard, data, tests and updater'
+          git push origin HEAD:main
