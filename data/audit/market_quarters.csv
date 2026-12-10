@@ -1,0 +1,16 @@
+period,SOFR,SOFR_observations,SOFR_source,DGS2,DGS2_observations,DGS2_source
+2023Q1,4.49887097,62,https://fred.stlouisfed.org/series/SOFR,4.34274194,62,https://fred.stlouisfed.org/series/DGS2
+2023Q2,4.96774194,62,https://fred.stlouisfed.org/series/SOFR,4.26428571,63,https://fred.stlouisfed.org/series/DGS2
+2023Q3,5.23698413,63,https://fred.stlouisfed.org/series/SOFR,4.91666667,63,https://fred.stlouisfed.org/series/DGS2
+2023Q4,5.32177419,62,https://fred.stlouisfed.org/series/SOFR,4.80790323,62,https://fred.stlouisfed.org/series/DGS2
+2024Q1,5.31442623,61,https://fred.stlouisfed.org/series/SOFR,4.48229508,61,https://fred.stlouisfed.org/series/DGS2
+2024Q2,5.31857143,63,https://fred.stlouisfed.org/series/SOFR,4.82619048,63,https://fred.stlouisfed.org/series/DGS2
+2024Q3,5.2778125,64,https://fred.stlouisfed.org/series/SOFR,4.040625,64,https://fred.stlouisfed.org/series/DGS2
+2024Q4,4.67870968,62,https://fred.stlouisfed.org/series/SOFR,4.14548387,62,https://fred.stlouisfed.org/series/DGS2
+2025Q1,4.32819672,61,https://fred.stlouisfed.org/series/SOFR,4.14868852,61,https://fred.stlouisfed.org/series/DGS2
+2025Q2,4.32354839,62,https://fred.stlouisfed.org/series/SOFR,3.86177419,62,https://fred.stlouisfed.org/series/DGS2
+2025Q3,4.32703125,64,https://fred.stlouisfed.org/series/SOFR,3.72078125,64,https://fred.stlouisfed.org/series/DGS2
+2025Q4,3.99387097,62,https://fred.stlouisfed.org/series/SOFR,3.52241935,62,https://fred.stlouisfed.org/series/DGS2
+2026Q1,3.65770492,61,https://fred.stlouisfed.org/series/SOFR,3.58065574,61,https://fred.stlouisfed.org/series/DGS2
+2026Q2,3.61903226,62,https://fred.stlouisfed.org/series/SOFR,3.96587302,63,https://fred.stlouisfed.org/series/DGS2
+2026Q3,3.66984375,64,https://fred.stlouisfed.org/series/SOFR,4.36125,64,https://fred.stlouisfed.org/series/DGS2

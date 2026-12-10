@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#173e3b" />
+    <noscript
+      ><style>
+        #load-message,
+        #live-market,
+        nav,
+        .home-actions,
+        .market-card {
+          display: none;
+        }
+        #about[hidden] { display: block !important; }
+      </style></noscript
+    >
+    <title>Deposit Pricing Lab · Rebeca Hechtman</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to research</a>
+    <header class="topbar">
+      <div class="wrap top-inner">
+        <a
+          class="identity"
+          href="#/home"
+          aria-label="Deposit Pricing Lab home"
+          ><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span
+          >Deposit Pricing Lab</a
+        >
+        <nav aria-label="Main navigation">
+          <a href="#/home" aria-current="page">Home</a>
+          <a href="#/peers">Peers</a>
+          <a href="#/scenario">Pricing scenario</a>
+          <a href="#/history">History</a>
+          <a href="#/method">Method &amp; sources</a>
+          <a href="#/about">About</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap" id="main" tabindex="-1">
+      <div data-view="home">
+        <section class="hero" aria-label="Research question">
+          <div class="hero-copy">
+            <p class="eyebrow">
+              Deposit pricing · Sensitivity analysis
+            </p>
+            <h1 id="home-title">When can a bank match a peer’s rate <em>and keep its margin?</em></h1>
+            <p class="intro" id="home-break-even">Start with the cost of matching a peer’s deposit rate, then test how much the bank would need to earn on its assets to cover it.</p>
+            <p class="byline">Rebeca Hechtman <span>·</span> Duke University</p>
+            <div class="home-actions">
+              <a class="home-primary" href="#/scenario/sofi-happen">Test the SoFi–Happen case <span aria-hidden="true">→</span></a>
+              <a href="#/peers">Compare other banks</a>
+            </div>
+          </div>
+          <aside class="market-card" aria-labelledby="market-card-title">
+            <header>
+              <h2 id="market-card-title">Market rates</h2>
+            </header>
+            <div id="live-market">
+              <p class="muted">Loading market observations…</p>
+            </div>
+            <h3 class="market-history-title">Quarterly averages</h3>
+            <div class="figure" id="market-trend"></div>
+          </aside>
+        </section>
+        <div class="home-findings">
+          <section id="quarterly-findings" aria-labelledby="quarterly-findings-title" hidden>
+            <p class="eyebrow flush">Bank filings · Q2 to Q3 2026</p>
+            <h2 id="quarterly-findings-title">Of the banks that paid higher deposit rates, how many widened their margins?</h2>
+            <div id="quarterly-evidence"></div>
+          </section>
+          <section id="home-pricing-case" aria-labelledby="home-pricing-title" hidden>
+            <p class="eyebrow flush">Consumer lender funding</p>
+            <h2 id="home-pricing-title">Could SoFi match Happen and keep its margin?</h2>
+            <div id="home-pricing-example" hidden>
+              <div id="home-pricing-result"></div>
+              <details class="report-data" id="home-case-assumptions">
+                <summary>Details and assumptions <span aria-hidden="true">→</span></summary>
+                <div id="home-pricing-detail"></div>
+                <p class="page-next"><a href="#/scenario/sofi-happen">Change the assumptions for this case →</a></p>
+              </details>
+            </div>
+            <details class="report-data" id="case-example" hidden>
+              <summary>See annualized rates for all six consumer lenders</summary>
+              <div id="fieldnote"></div>
+            </details>
+          </section>
+        </div>
+      </div>
+      <noscript
+        ><p class="callout">
+          Open this HTML file in a browser with JavaScript enabled to switch
+          companies and adjust the interest-rate scenario.
+        </p></noscript
+      >
+      <div id="load-message" class="callout" role="status">
+        Loading the latest available filings…
+      </div>
+      <div id="workspace" hidden>
+        <section id="comparison" class="page-section" data-view="peers" aria-labelledby="comparison-title" hidden>
+          <div class="page-mast">
+            <header>
+              <h1 class="page-title" id="comparison-title">Compare <em>deposit rates</em></h1>
+              <p class="page-intro">How much does a bank pay its depositors compared with the peers you choose?</p>
+            </header>
+            <div class="bank-controls-slot">
+              <div id="bank-controls">
+                <div class="controls comparison-controls">
+                  <label class="control"><span class="control-title">Bank</span>
+                    <span class="select-wrap"><select id="bank"></select></span>
+                  </label>
+                  <label class="control peer-group-control"><span class="control-title">Peer group</span>
+                    <span class="select-wrap"><select id="peer-group">
+                      <option value="all">All other banks</option>
+                      <option value="largest">10 largest U.S. bank holding companies</option>
+                      <option value="consumer">Selected consumer lenders</option>
+                      <option value="custom">Choose my peers</option>
+                    </select></span>
+                  </label>
+                </div>
+                <fieldset id="custom-peers" hidden>
+                  <legend>Choose banks to compare</legend>
+                  <div id="peer-options"></div>
+                </fieldset>
+              </div>
+            </div>
+          </div>
+          <div class="peer-panel">
+            <div class="card-heading"><h2>Deposit rates at a glance</h2><p class="period" id="peer-period"></p></div>
+            <dl class="peer-metrics" aria-live="polite" aria-atomic="true">
+              <div><dt id="bank-rate-label">Bank deposit rate</dt><dd id="bank-rate"></dd></div>
+              <div><dt id="peer-average-label">Peer average</dt><dd id="peer-average"></dd></div>
+              <div><dt>Bank minus peer average</dt><dd id="peer-gap"></dd></div>
+            </dl>
+            <p class="peer-context" id="peer-context"></p>
+            <details id="peer-disclosure" hidden>
+              <summary id="peer-count"></summary>
+              <div id="peer-table"></div>
+            </details>
+            <p class="card-action"><a href="#/scenario">Use these peers in a pricing scenario →</a></p>
+          </div>
+        </section>
+        <section id="scenario" class="page-section" data-view="scenario" hidden aria-labelledby="scenario-title">
+          <div class="page-mast">
+            <header>
+              <h1 class="page-title" id="scenario-title">Pricing <em>scenario</em></h1>
+              <p class="page-intro">Find the asset yield needed to cover a peer rate, then compare four-quarter margins under falling, flat and rising market rates.</p>
+            </header>
+            <div class="bank-controls-slot"></div>
+          </div>
+          <section class="research-card scenario-inputs" aria-labelledby="assumptions-title">
+            <div class="card-heading"><h2 id="assumptions-title">Scenario assumptions</h2><p class="period" id="bank-quarter"></p></div>
+            <div class="controls scenario-controls">
+              <div class="control shock-control">
+                <label class="control-title" for="shock"
+                  >Market rate change</label
+                >
+                <div class="shock-row">
+                  <input
+                    type="range"
+                    id="shock"
+                    min="-200"
+                    max="200"
+                    step="25"
+                    value="-100"
+                    aria-describedby="shock-help"
+                  /><output id="shock-label" for="shock"></output>
+                </div>
+                <span class="hint" id="shock-help"
+                  >Both benchmarks move over four quarters. 100 bp = 1 percentage point.</span
+                >
+              </div>
+              <div class="control">
+                <label class="control-title" for="target"
+                  >Target net interest margin</label
+                >
+                <div class="target-row">
+                  <span class="input-wrap"
+                    ><input
+                      id="target"
+                      type="number"
+                      step="0.01"
+                      min="0"
+                      max="25"
+                      inputmode="decimal"
+                      required
+                    /><span>%</span></span
+                  ><button id="reset" type="button" class="text-button">
+                    Use latest margin
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="pricing-switch">
+              <div class="switch-group" role="group" aria-label="Deposit pricing assumption">
+                <button type="button" id="modeled-pricing" aria-pressed="true">Modeled pricing</button>
+                <button type="button" id="match-peers" aria-pressed="false">Match peer average</button>
+              </div>
+            </div>
+          </section>
+          <section id="direct-sensitivity" class="research-card" aria-labelledby="sofi-happen" hidden>
+            <h2 id="sofi-happen">Test the break-even point</h2>
+            <p id="sensitivity-context"></p>
+            <div class="direct-controls">
+              <label>Change in asset yield (bp)
+                <input id="asset-move" type="number" step="any" value="0" required />
+              </label>
+              <label>Change in other funding rate (bp)
+                <input id="funding-move" type="number" step="any" value="0" required />
+              </label>
+            </div>
+            <div id="direct-result" aria-live="polite" aria-atomic="true"></div>
+          </section>
+          <section id="rate-paths" class="research-card" aria-labelledby="rate-paths-title" hidden>
+            <h2 id="rate-paths-title">Market-rate sensitivity</h2>
+            <p id="path-verdict" aria-live="polite" aria-atomic="true"></p>
+            <div id="path-comparison"></div>
+            <p class="path-assumptions">The ceiling is the highest constant deposit rate that preserves the target margin in every quarter. Each row assumes SOFR and the two-year Treasury yield move together in four equal steps. The bank’s historical sensitivities translate those moves into asset yields and other funding costs. Balances and funding mix stay fixed. Matching applies the observed peer rate to all interest-bearing deposits for the full period.</p>
+          </section>
+          <div class="outlook">
+            <div id="results" aria-live="polite" aria-atomic="true"></div>
+            <aside id="accuracy-card" aria-labelledby="accuracy-title">
+              <h3 id="accuracy-title">One-quarter margin accuracy</h3>
+              <div id="accuracy-summary"></div>
+              <p>The no-change benchmark uses last quarter’s net interest margin as this quarter’s estimate.</p>
+              <a href="#/history/validation">Explore the historical tests</a>
+            </aside>
+          </div>
+          <div class="section-head subsection" id="path-heading">
+            <div>
+              <h3>Quarter by quarter</h3>
+              <p id="path-description">
+                How the modeled deposit cost compares with the maximum rate at
+                your target margin.
+              </p>
+            </div>
+            <span class="unit">Annualized rate, %</span>
+          </div>
+          <div class="figure" id="path-figure"></div>
+        </section>
+        <div data-view="history" hidden>
+          <section id="history" aria-labelledby="history-title" class="page-section">
+            <div class="page-mast">
+              <header>
+                <h1 class="page-title" id="history-title">The <em>historical record</em></h1>
+                <p class="page-intro">Trace a bank’s deposit costs and margins through its filings, then see how closely the model tracked its results.</p>
+              </header>
+              <div class="bank-controls-slot"></div>
+            </div>
+            <div class="research-card history-chart">
+              <div class="card-heading">
+                <h2>Quarterly rates</h2>
+                <div
+                  class="switch-group"
+                  role="group"
+                  aria-label="Historical chart"
+                >
+                  <button type="button" id="show-bank" aria-pressed="true">
+                    Bank metrics</button
+                  ><button type="button" id="show-market" aria-pressed="false">
+                    Bank vs. market
+                  </button>
+                </div>
+              </div>
+              <p id="history-summary" class="history-summary"></p>
+              <div class="figure" id="history-figure"></div>
+            </div>
+          </section>
+
+          <section
+            id="validation"
+            class="segment"
+            aria-labelledby="validation-title"
+          >
+            <div class="section-head">
+              <div>
+                <h2 id="validation-title">Historical margin tests</h2>
+              </div>
+            </div>
+            <div class="evidence-layout">
+              <div class="research-card"><h3>How the test works</h3>
+                <p>Our <strong>no-change benchmark</strong> uses the bank’s previous-quarter net interest margin as its estimate for the next quarter. The rate model starts at that same margin and adjusts it using historical sensitivities and the market moves that actually occurred.</p>
+                <p>We use the margin reported in the filing when available. For Goldman Sachs, Morgan Stanley and reconstructed fourth quarters, we calculate it from annualized net interest income and average earning assets. We score both estimates against the next quarter’s filing-based margin.</p>
+              </div>
+              <div class="research-card evidence"><h3>Compare the errors</h3>
+                <p id="history-verdict"></p>
+                <p id="benchmark-example" hidden></p>
+                <div id="backtest"></div>
+                <div id="bank-tests"></div>
+                <div id="management-test"></div>
+              </div>
+            </div>
+          </section>
+        </div>
+        <section id="method" class="page-section" data-view="method" hidden aria-labelledby="method-title">
+          <div class="page-mast">
+            <header>
+              <h1 class="page-title" id="method-title">Method <em>&amp; sources</em></h1>
+              <p class="page-intro">Follow the selected bank’s filing and market rates through to its deposit-rate ceiling.</p>
+            </header>
+            <div class="bank-controls-slot"></div>
+          </div>
+          <div id="method-content"></div>
+          <details class="case-details">
+            <summary>Check filing and market-data dates</summary>
+            <p id="refresh-description"></p>
+            <div id="source-status-table"></div>
+          </details>
+        </section>
+      </div>
+      <section id="about" class="page-section" data-view="about" hidden aria-labelledby="about-title">
+        <div class="page-mast">
+          <header>
+            <h1 class="page-title" id="about-title">About the <em>Deposit Pricing Lab</em></h1>
+            <p class="page-intro">How much can a bank afford to pay for deposits? A study of 10 large U.S. bank holding companies and six consumer lenders.</p>
+            <p class="byline">Rebeca Hechtman <span>·</span> Duke University</p>
+          </header>
+          <aside class="research-card"><h2>From the classroom to the deposit book</h2>
+            <p>In our November 23 overnight funding exercise, a bank could save money by borrowing below its alternative funding rate. This project takes that decision to deposits. If a competitor raises its rate, what would it cost to match?</p>
+          </aside>
+        </div>
+        <div class="evidence-layout about-cards">
+          <section class="research-card">
+            <h2>What does a higher rate cost?</h2>
+            <p class="example-value">$2.5 million</p>
+            <p>That’s the extra annual interest a bank would pay if it raised its rate by 0.25 percentage points across $1 billion of interest-bearing deposits and kept that balance for a year.</p>
+            <p>The scenario applies the same calculation to the selected bank’s deposit balance. Choose a peer rate to find the break-even asset yield. Test asset yields and funding costs directly, or see how the same match performs under three hypothetical market-rate paths. Customer inflows and withdrawals are outside the model.</p>
+            <p class="card-action"><a href="#/scenario">Try matching a peer rate →</a></p>
+          </section>
+          <section class="research-card">
+            <h2>How well did the historical sensitivities explain margins?</h2>
+            <p>We compare the rate model with a <strong>no-change benchmark</strong>. For each bank, we take the previous quarter’s filing-based net interest margin and use that same figure as the estimate for the next quarter.</p>
+            <p id="about-result">Our no-change benchmark gave the closer estimate for 15 of 16 banks. SoFi was the exception over 11 test quarters from Q1 2024 through Q3 2026.</p>
+            <div id="about-scores"></div>
+            <details class="report-data" id="about-error-detail" hidden>
+              <summary>See the range of errors</summary><p id="about-error-size"></p>
+            </details>
+            <p class="card-action"><a href="#/history/validation">See each bank’s results →</a></p>
+          </section>
+        </div>
+        <h2 class="sources-heading">About the data</h2>
+        <p class="about-sources">Banks report their average rate across interest-bearing deposits in SEC filings and earnings releases. Each peer gets equal weight in the latest quarter they all reported. Market inputs are quarterly averages of SOFR and the two-year U.S. Treasury yield from FRED.</p>
+        <div class="about-links"><a href="#/method">Explore the method and sources</a><a href="README.md" download="README.md">Download the full README</a></div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap footer-row">
+        <span>Deposit Pricing Lab</span
+        ><span>Rebeca Hechtman · EGRMGMT 534</span>
+      </div>
+    </footer>
+    <script src="data-bundle.js"></script>
+    <script src="model.js"></script>
+    <script src="fieldnote.js"></script>
+    <script src="navigation.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

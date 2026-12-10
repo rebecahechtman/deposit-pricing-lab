@@ -1,0 +1,242 @@
+{
+  "id": "sofi",
+  "name": "SoFi Technologies",
+  "units": "USD millions; yields and margins in annual percentage points. Balances are quarterly averages. Interest amounts are quarterly. All data use the consolidated average balance / yield table; balances classified as interest-bearing in this table.",
+  "quarters": [
+    {
+      "period": "2023Q1",
+      "assets": 17239.96,
+      "deposits": 8592.14,
+      "interestIncome": 371.45,
+      "depositExpense": 73.116,
+      "interestExpense": 135.44,
+      "nii": 236.01,
+      "assetYield": 8.62,
+      "depositRate": 3.4,
+      "nim": 5.48,
+      "otherFunding": 5441.546,
+      "source": "https://www.sec.gov/Archives/edgar/data/1818874/000181887423000095/sofi-20230331.htm"
+    },
+    {
+      "period": "2023Q2",
+      "assets": 20357.082,
+      "deposits": 11072.832,
+      "interestIncome": 469.996,
+      "depositExpense": 106.529,
+      "interestExpense": 178.87,
+      "nii": 291.126,
+      "assetYield": 9.26,
+      "depositRate": 3.86,
+      "nim": 5.74,
+      "otherFunding": 5768.908,
+      "source": "https://www.sec.gov/Archives/edgar/data/1818874/000181887423000140/q22023earningsrelease.htm"
+    },
+    {
+      "period": "2023Q3",
+      "assets": 22856.717,
+      "deposits": 14015.675,
+      "interestIncome": 564.27,
+      "depositExpense": 145.563,
+      "interestExpense": 219.307,
+      "nii": 344.963,
+      "assetYield": 9.79,
+      "depositRate": 4.12,
+      "nim": 5.99,
+      "otherFunding": 5602.435,
+      "source": "https://www.sec.gov/Archives/edgar/data/1818874/000181887423000165/q32023earningsrelease.htm"
+    },
+    {
+      "period": "2023Q4",
+      "assets": 25698.397,
+      "deposits": 16937.363,
+      "interestIncome": 645.237,
+      "depositExpense": 182.612,
+      "interestExpense": 255.596,
+      "nii": 389.641,
+      "assetYield": 9.96,
+      "depositRate": 4.28,
+      "nim": 6.02,
+      "otherFunding": 5464.022,
+      "source": "https://www.sec.gov/Archives/edgar/data/1818874/000181887424000004/q42023earningsrelease.htm"
+    },
+    {
+      "period": "2024Q1",
+      "assets": 27428.608,
+      "deposits": 19820.776,
+      "interestIncome": 665.911,
+      "depositExpense": 211.451,
+      "interestExpense": 263.193,
+      "nii": 402.718,
+      "assetYield": 9.76,
+      "depositRate": 4.29,
+      "nim": 5.91,
+      "otherFunding": 4232.351,
+      "source": "https://www.sec.gov/Archives/edgar/data/1818874/000181887424000115/q12024earningsrelease.htm"
+    },
+    {
+      "period": "2024Q2",
+      "assets": 28484.764,
+      "deposits": 21991.955,
+      "interestIncome": 674.595,
+      "depositExpense": 231.815,
+      "interestExpense": 262.011,
+      "nii": 412.584,
+      "assetYield": 9.53,
+      "depositRate": 4.24,
+      "nim": 5.83,
+      "otherFunding": 2874.351,
+      "source": "https://www.sec.gov/Archives/edgar/data/1818874/000181887424000169/q22024earningsrelease.htm"
+    },
+    {
+      "period": "2024Q3",
+      "assets": 30779.049,
+      "deposits": 23570.625,
+      "interestIncome": 723.374,
+      "depositExpense": 248.292,
+      "interestExpense": 292.364,
+      "nii": 431.01,
+      "assetYield": 9.35,
+      "depositRate": 4.19,
+      "nim": 5.57,
+      "otherFunding": 3705.873,
+      "source": "https://www.sec.gov/Archives/edgar/data/1818874/000181887424000229/q32024earningsrelease.htm"
+    },
+    {
+      "period": "2024Q4",
+      "assets": 31670.474,
+      "deposits": 24983.609,
+      "interestIncome": 743.937,
+      "depositExpense": 238.596,
+      "interestExpense": 273.768,
+      "nii": 470.169,
+      "assetYield": 9.34,
+      "depositRate": 3.8,
+      "nim": 5.91,
+      "otherFunding": 3304.449,
+      "source": "https://www.sec.gov/Archives/edgar/data/1818874/000181887425000006/q42024earningsrelease.htm"
+    },
+    {
+      "period": "2025Q1",
+      "assets": 33647.318,
+      "deposits": 26185.699,
+      "interestIncome": 763.812,
+      "depositExpense": 225.399,
+      "interestExpense": 265.086,
+      "nii": 498.726,
+      "assetYield": 9.21,
+      "depositRate": 3.49,
+      "nim": 6.01,
+      "otherFunding": 3818.698,
+      "source": "https://www.sec.gov/Archives/edgar/data/1818874/000181887425000068/a2025q1earningsrelease.htm"
+    },
+    {
+      "period": "2025Q2",
+      "assets": 35420.276,
+      "deposits": 27816.322,
+      "interestIncome": 792.405,
+      "depositExpense": 233.232,
+      "interestExpense": 274.568,
+      "nii": 517.837,
+      "assetYield": 8.97,
+      "depositRate": 3.36,
+      "nim": 5.86,
+      "otherFunding": 3957.377,
+      "source": "https://www.sec.gov/Archives/edgar/data/1818874/000181887425000148/a2025q2earningsrelease.htm"
+    },
+    {
+      "period": "2025Q3",
+      "assets": 39728.007,
+      "deposits": 30847.357,
+      "interestIncome": 891.561,
+      "depositExpense": 264.901,
+      "interestExpense": 306.447,
+      "nii": 585.114,
+      "assetYield": 8.9,
+      "depositRate": 3.41,
+      "nim": 5.84,
+      "otherFunding": 3907.376,
+      "source": "https://www.sec.gov/Archives/edgar/data/1818874/000181887425000204/a2025q3earningsrelease.htm"
+    },
+    {
+      "period": "2025Q4",
+      "assets": 42781.269,
+      "deposits": 34482.18,
+      "interestIncome": 927.421,
+      "depositExpense": 290.511,
+      "interestExpense": 310.142,
+      "nii": 617.279,
+      "assetYield": 8.6,
+      "depositRate": 3.34,
+      "nim": 5.72,
+      "otherFunding": 2297.175,
+      "source": "https://www.sec.gov/Archives/edgar/data/1818874/000181887426000008/a2025q4earningsrelease.htm"
+    },
+    {
+      "period": "2026Q1",
+      "assets": 47321.417,
+      "deposits": 37765.542,
+      "interestIncome": 1000.996,
+      "depositExpense": 287.229,
+      "interestExpense": 308.008,
+      "nii": 692.988,
+      "assetYield": 8.58,
+      "depositRate": 3.08,
+      "nim": 5.94,
+      "otherFunding": 2542.089,
+      "source": "https://www.sec.gov/Archives/edgar/data/1818874/000181887426000020/a2026q1earningsrelease.htm"
+    },
+    {
+      "period": "2026Q2",
+      "assets": 52859.455,
+      "deposits": 41916.477,
+      "interestIncome": 1140.528,
+      "depositExpense": 320.463,
+      "interestExpense": 352.333,
+      "nii": 788.195,
+      "assetYield": 8.65,
+      "depositRate": 3.07,
+      "nim": 5.98,
+      "otherFunding": 3505.704,
+      "source": "https://www.sec.gov/Archives/edgar/data/1818874/000181887426000050/a2026q2earningsrelease.htm"
+    },
+    {
+      "period": "2026Q3",
+      "assets": 60083.602,
+      "deposits": 48610.97,
+      "interestIncome": 1343.163,
+      "depositExpense": 376.339,
+      "interestExpense": 413.711,
+      "nii": 929.452,
+      "assetYield": 8.87,
+      "depositRate": 3.07,
+      "nim": 6.14,
+      "otherFunding": 4042.282,
+      "source": "https://www.sec.gov/Archives/edgar/data/1818874/000181887426000065/a2026q3earningsrelease.htm"
+    }
+  ],
+  "shockBenchmark": {
+    "asOf": "2026-09-30",
+    "period": "2026Q3",
+    "source": "https://www.sec.gov/Archives/edgar/data/1818874/000181887426000070/sofi-20260930.htm",
+    "horizonMonths": 12,
+    "units": "USD millions change in consolidated net interest income against management’s baseline from an immediate parallel market-rate shock",
+    "scenarios": [
+      {
+        "shockBps": -200,
+        "deltaNii": 364.314
+      },
+      {
+        "shockBps": -100,
+        "deltaNii": 180.563
+      },
+      {
+        "shockBps": 100,
+        "deltaNii": -197.514
+      },
+      {
+        "shockBps": 200,
+        "deltaNii": -419.373
+      }
+    ]
+  }
+}

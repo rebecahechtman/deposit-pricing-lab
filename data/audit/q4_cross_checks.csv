@@ -1,0 +1,10 @@
+bank,period,calculatedRate,depositRate,differenceBP,source
+jpm,2023Q4,2.77709714,2.78,-0.29028605,https://www.sec.gov/Archives/edgar/data/19617/000001961724000049/a4q23erfex992supplement.htm
+jpm,2024Q4,2.65980946,2.66,-0.0190536,https://www.sec.gov/Archives/edgar/data/19617/000001961725000040/a4q24erfex992supplement.htm
+jpm,2025Q4,2.23930867,2.24,-0.06913268,https://www.sec.gov/Archives/edgar/data/19617/000162828026001902/a4q25erfex992supplement.htm
+c,2023Q4,3.60895739,3.61,-0.10426079,https://www.sec.gov/Archives/edgar/data/831001/000110465924046583/c-20240112xex99d2.htm
+c,2024Q4,3.33513836,3.34,-0.48616438,https://www.sec.gov/Archives/edgar/data/831001/000083100125000086/c-20250331.htm
+c,2025Q4,2.83014562,2.83,0.01456156,https://www.sec.gov/Archives/edgar/data/831001/000083100126000019/c-20260331.htm
+pnc,2023Q4,2.47834724,2.48,-0.16527584,https://www.sec.gov/Archives/edgar/data/713676/000071367624000046/pnc-20240331.htm
+pnc,2024Q4,2.42954378,2.43,-0.04562246,https://www.sec.gov/Archives/edgar/data/713676/000162828025021752/pnc-20250331.htm
+pnc,2025Q4,2.14534136,2.14,0.53413589,https://www.sec.gov/Archives/edgar/data/713676/000071367626000038/pnc-20260331.htm

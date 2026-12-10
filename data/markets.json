@@ -1,0 +1,153 @@
+{
+  "asOf": "2026-12-10",
+  "quarters": [
+    {
+      "period": "2022Q1",
+      "sofr": 0.090484,
+      "sofrObservations": 62,
+      "twoYear": 1.464516,
+      "twoYearObservations": 62
+    },
+    {
+      "period": "2022Q2",
+      "sofr": 0.70629,
+      "sofrObservations": 62,
+      "twoYear": 2.720484,
+      "twoYearObservations": 62
+    },
+    {
+      "period": "2022Q3",
+      "sofr": 2.146875,
+      "sofrObservations": 64,
+      "twoYear": 3.382188,
+      "twoYearObservations": 64
+    },
+    {
+      "period": "2022Q4",
+      "sofr": 3.615574,
+      "sofrObservations": 61,
+      "twoYear": 4.387377,
+      "twoYearObservations": 61
+    },
+    {
+      "period": "2023Q1",
+      "sofr": 4.498871,
+      "sofrObservations": 62,
+      "twoYear": 4.342742,
+      "twoYearObservations": 62
+    },
+    {
+      "period": "2023Q2",
+      "sofr": 4.967742,
+      "sofrObservations": 62,
+      "twoYear": 4.264286,
+      "twoYearObservations": 63
+    },
+    {
+      "period": "2023Q3",
+      "sofr": 5.236984,
+      "sofrObservations": 63,
+      "twoYear": 4.916667,
+      "twoYearObservations": 63
+    },
+    {
+      "period": "2023Q4",
+      "sofr": 5.321774,
+      "sofrObservations": 62,
+      "twoYear": 4.807903,
+      "twoYearObservations": 62
+    },
+    {
+      "period": "2024Q1",
+      "sofr": 5.314426,
+      "sofrObservations": 61,
+      "twoYear": 4.482295,
+      "twoYearObservations": 61
+    },
+    {
+      "period": "2024Q2",
+      "sofr": 5.318571,
+      "sofrObservations": 63,
+      "twoYear": 4.82619,
+      "twoYearObservations": 63
+    },
+    {
+      "period": "2024Q3",
+      "sofr": 5.277812,
+      "sofrObservations": 64,
+      "twoYear": 4.040625,
+      "twoYearObservations": 64
+    },
+    {
+      "period": "2024Q4",
+      "sofr": 4.67871,
+      "sofrObservations": 62,
+      "twoYear": 4.145484,
+      "twoYearObservations": 62
+    },
+    {
+      "period": "2025Q1",
+      "sofr": 4.328197,
+      "sofrObservations": 61,
+      "twoYear": 4.148689,
+      "twoYearObservations": 61
+    },
+    {
+      "period": "2025Q2",
+      "sofr": 4.323548,
+      "sofrObservations": 62,
+      "twoYear": 3.861774,
+      "twoYearObservations": 62
+    },
+    {
+      "period": "2025Q3",
+      "sofr": 4.327031,
+      "sofrObservations": 64,
+      "twoYear": 3.720781,
+      "twoYearObservations": 64
+    },
+    {
+      "period": "2025Q4",
+      "sofr": 3.993871,
+      "sofrObservations": 62,
+      "twoYear": 3.522419,
+      "twoYearObservations": 62
+    },
+    {
+      "period": "2026Q1",
+      "sofr": 3.657705,
+      "sofrObservations": 61,
+      "twoYear": 3.580656,
+      "twoYearObservations": 61
+    },
+    {
+      "period": "2026Q2",
+      "sofr": 3.619032,
+      "sofrObservations": 62,
+      "twoYear": 3.965873,
+      "twoYearObservations": 63
+    },
+    {
+      "period": "2026Q3",
+      "sofr": 3.669844,
+      "sofrObservations": 64,
+      "twoYear": 4.36125,
+      "twoYearObservations": 64
+    }
+  ],
+  "latest": {
+    "sofr": {
+      "date": "2026-12-09",
+      "value": 3.91
+    },
+    "twoYear": {
+      "date": "2026-12-09",
+      "value": 4.78
+    }
+  },
+  "sources": {
+    "sofr": "https://fred.stlouisfed.org/series/SOFR",
+    "twoYear": "https://fred.stlouisfed.org/series/DGS2"
+  },
+  "aggregation": "Arithmetic mean of each series' available daily observations during completed calendar quarters. Rates are in percent. Missing or holiday observations are excluded."
+}

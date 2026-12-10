@@ -1,0 +1,9 @@
+.sec-contact
+.env
+.env.*
+.DS_Store
+__pycache__/
+*.py[cod]
+data/.refresh*
+_site/
+review/
