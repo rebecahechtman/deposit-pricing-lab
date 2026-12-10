@@ -1,20 +1,87 @@
-name: Import verified dashboard source
+name: Refresh and publish Deposit Pricing Lab
 on:
   push:
-    paths: ['.github/workflows/pages.yml']
-permissions:
-  contents: write
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '37 23 * * *'
+
+permissions: {}
+concurrency:
+  group: deposit-pricing-pages
+  cancel-in-progress: false
+
 jobs:
-  import:
+  build:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    outputs:
+      refresh: ${{ steps.refresh.outcome }}
     steps:
       - uses: actions/checkout@v6
-      - name: Import the project directory from the release
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Test the audit panel, rate model and filing updater
         run: |
-          set -euo pipefail
-          unzip -q Deposit_Pricing_Project.zip 'project/*' -d "$RUNNER_TEMP/deposit-release"
-          rsync -a --exclude='/.github/' "$RUNNER_TEMP/deposit-release/project/" ./
-          git rm -- Deposit_Pricing_Project.zip
-          git add -- .
-          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Import verified dashboard, data, tests and updater'
-          git push origin HEAD:main
+          python scripts/verify_bank_history.py
+          node scripts/check-model.cjs
+          python tests/test_refresh.py
+      - name: Restore last successful check dates
+        run: |
+          if test -f data/updated/source-checks.json; then
+            cp data/updated/source-checks.json data/.refresh_state.json
+          fi
+      - name: Check SEC filings and FRED rates
+        id: refresh
+        continue-on-error: true
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: python serve.py --refresh-once
+      - name: Build and validate the public site
+        run: python scripts/build_pages.py
+      - name: Preserve accepted observations and check dates for the next run
+        run: |
+          for file in data/updated/source-checks.json data/updated/snapshot.json; do
+            if test -f "$file"; then git add -- "$file"; fi
+          done
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Update bank observations and source check dates'
+            git push origin HEAD:main
+          fi
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@v4
+      - name: Check the published page and its data
+        env:
+          SITE_URL: ${{ steps.pages.outputs.page_url }}
+        run: |
+          curl --fail --silent --show-error --retry 4 --retry-all-errors "${SITE_URL%/}/" -o /tmp/deposit-index.html
+          grep -Fq 'Deposit Pricing Lab' /tmp/deposit-index.html
+          curl --fail --silent --show-error --retry 4 --retry-all-errors "${SITE_URL%/}/data-bundle.js" -o /tmp/deposit-data.js
+          node -e 'global.window={};require("/tmp/deposit-data.js");const d=window.PROJECT_DATA;if(d?.banks?.length!==16 || !d.refresh?.hosted || !d.markets?.latest?.sofr?.date) process.exit(1)'
+      - name: Report any source that needs another check
+        if: needs.build.outputs.refresh != 'success'
+        run: |
+          echo "::error::A live source check failed. Method & sources shows which observations were retained."
+          exit 1
