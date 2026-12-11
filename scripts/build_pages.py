@@ -1,5 +1,6 @@
 """Build the public site from the latest validated data and public source timestamps."""
 import argparse
+import hashlib
 import json
 import shutil
 from pathlib import Path
@@ -8,7 +9,7 @@ from bank_data import DATA, atomic_json, dashboard_data
 from refresh import SOURCES, check_model
 
 ROOT = Path(__file__).resolve().parents[1]
-ASSETS = ("index.html", "style.css", "app.js", "navigation.js", "model.js", "fieldnote.js", "README.md")
+ASSETS = ("style.css", "app.js", "navigation.js", "model.js", "fieldnote.js", "README.md")
 
 
 def build(output, data_dir=DATA):
@@ -28,6 +29,12 @@ def build(output, data_dir=DATA):
         shutil.copyfile(ROOT / name, output / name)
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
     (output / "data-bundle.js").write_text("window.PROJECT_DATA=" + payload.replace("<", r"\u003c") + ";\n", encoding="utf-8")
+    html = (ROOT / "index.html").read_text(encoding="utf-8")
+    for name in (*ASSETS, "data-bundle.js"):
+        version = hashlib.sha256((output / name).read_bytes()).hexdigest()[:16]
+        attribute = "src" if name.endswith(".js") else "href"
+        html = html.replace(f'{attribute}="{name}"', f'{attribute}="{name}?v={version}"')
+    (output / "index.html").write_text(html, encoding="utf-8")
     if records and state.is_file():
         atomic_json(saved, records)
 
