@@ -1,6 +1,8 @@
 # Deposit Pricing Lab
 
-An interactive study by Rebeca Hechtman comparing 16 U.S. bank holding companies and consumer lenders. The question is when a bank can match a peer’s average deposit rate while preserving its net interest margin. The filing-based break-even calculation gives the change in asset yield needed to reach a chosen target. Three hypothetical market-rate paths show how sensitive that decision is to funding and asset yields.
+**When can a bank match a peer’s deposit rate and keep its margin?** Using Q3 2026 filings, SoFi would need **44.5 basis points more yield on its earning assets** to match Happen’s deposit rate and preserve its **6.14% net interest margin**, holding balances and other funding rates fixed. Matching Happen’s 3.62% rate across SoFi’s interest-bearing deposits would cost **$267.4 million more per year**. Higher rates on other borrowing would raise the break-even yield.
+
+Rebeca Hechtman · Duke University. Explore the same pricing decision for 16 U.S. bank holding companies and consumer lenders. [Open the live dashboard](https://rebecahechtman.github.io/deposit-pricing-lab/) · [Test the SoFi–Happen case](https://rebecahechtman.github.io/deposit-pricing-lab/#/scenario/sofi-happen)
 
 ## Open the dashboard
 
@@ -8,9 +10,11 @@ The web edition opens on Home. For a dated offline copy, open Deposit_Pricing_Pr
 
 Home opens with the SoFi–Happen break-even point and puts it in context with the FDIC’s Q3 2026 industry finding and a comparison using the same Q2 and Q3 endpoints for each holding company. The FDIC reported a 7 bp rise in industry net interest margin to 3.39%. In the filing sample, 11 of 16 margins rose, four fell and one was flat. Twelve companies paid a higher rate on interest-bearing deposits, and eight of those twelve also widened their margin. The count uses each company once and compares unrounded values. The dates stay fixed to match the cited report as newer filings arrive. Expand the evidence to see every company and both filings, or open the six-lender funding comparison for SoFi, Happen, Ally Financial, Synchrony Financial, Bread Financial and Sallie Mae. The comparison uses their latest shared quarter and shows the effect of a 25 bp deposit-rate increase on each lender’s margin. [FDIC Quarterly Banking Profile, charts 3 and 4](https://www.fdic.gov/news/speeches/2026/fdic-quarterly-banking-profile-third-quarter-2026)
 
-The homepage pairs the latest daily market quotes with eight quarters of average SOFR and two-year Treasury yields. The SoFi–Happen example uses their latest shared filing quarter, applies Happen’s rate to SoFi’s full interest-bearing deposit balance, and compares average margins and quarters at target under −100, flat and +100 bp market paths. Balances and the matched deposit rate stay fixed. The case link opens Pricing scenario with the same starting quarter, Happen as the sole peer and SoFi’s filing-based margin as the target. Its costs, margins and filing links update with the underlying data.
+Home pairs the latest daily market quotes with eight quarters of average SOFR and two-year Treasury yields. The **SoFi–Happen case** opens Pricing scenario with Happen as the sole peer, both banks’ latest shared quarter as the starting point, and SoFi’s filing-based margin as the target. Its costs, margins and filing links update with the underlying data.
 
-The top navigation opens separate pages for **Peers**, **Pricing scenario**, **History**, **Method & sources** and **About**. The selected bank, peer group and scenario settings carry across pages during a visit. History includes the quarterly model tests. About connects the November 23 class exercise to deposit pricing. A worked example shows the extra interest on $1 billion of deposits and the asset-yield increase needed to cover it. About also includes a downloadable copy of this README.
+For the Q3 2026 case, paying Happen’s rate under falling (−100 bp), flat and rising (+100 bp) market-rate paths gives four-quarter average margins of **5.50%, 5.70% and 5.89%**, respectively. SoFi falls short of 6.14% in every quarter on all three paths. The user chooses the market move. Historical sensitivities determine how asset yields and other funding costs respond. These figures describe conditional scenarios. The direct break-even calculation above uses filing balances and the assumed change in other funding rates.
+
+The top navigation opens **Home**, **Peers**, **Pricing scenario**, **History**, **Method & sources** and **About**. Peers and About both link directly into **Match peer average** using the current selection. The dedicated SoFi–Happen link loads that worked example. History includes the quarterly charts and historical model tests. About connects the November 23 classroom funding exercise to deposits. Its example shows how a 25 bp increase on $1 billion of deposits costs $2.5 million per year, requiring 12.5 bp of additional yield on $2 billion of earning assets to cover it. About also offers this README for download.
 
 The local server uses `/home`, `/peers`, `/scenario`, `/history`, `/method` and `/about`. GitHub Pages and the single-file preview use the same page names after `#/` so links to each section can be shared.
 
@@ -51,8 +55,10 @@ python3 scripts/build_preview.py --out review --zip
 
 ## Data
 
-- The bank files in data/ contain consolidated quarterly averages and interest flows, in millions of U.S. dollars, plus reported annualized yields. Each record points to the SEC exhibit from which it was drawn. The initial review includes 15 consecutive quarters per bank from 2023 Q1 through 2026 Q3.
-- Market history uses separate arithmetic means of the available daily Secured Overnight Financing Rate (SOFR) and two-year U.S. Treasury constant-maturity yield for each completed quarter. Each series retains the date of its latest available daily observation. Sources are linked in data/markets.json.
+- **Bank disclosures.** The updater uses SEC EDGAR to locate the underlying filings and earnings exhibits and reads their financial tables. Each bank-quarter record links to its source. In **Method & sources → Data you can verify → Historical company disclosures**, open the latest filing for any of the 16 banks or choose **Earlier quarters**. The bank selector changes the model assumptions shown on the page. The archive lists every bank.
+- **Historical panel.** The original audit covers 240 bank-quarters from Q1 2023 through Q3 2026. Of these, 207 use quarterly filing tables and 33 fourth quarters are reconstructed from the annual filing and the first three quarters. Some individual rates are calculated from disclosed balances, interest expense or product-level rates. The audit records the inputs, methods and supporting filings. [Data audit and definitions](https://github.com/rebecahechtman/deposit-pricing-lab/blob/main/data/audit/README.md)
+- **Units in the six-lender table.** The rate paid on deposits is measured per dollar of interest-bearing deposits. To explain net interest margin, subtract deposit expense and other interest expense per dollar of average earning assets from the asset yield.
+- **Market rates.** FRED supplies the daily Secured Overnight Financing Rate (SOFR) and two-year U.S. Treasury constant-maturity yield. The dashboard displays each series’ latest observation and date. For each completed quarter it averages the available daily values separately for each series. [SOFR](https://fred.stlouisfed.org/series/SOFR) · [Two-year Treasury yield](https://fred.stlouisfed.org/series/DGS2)
 - SoFi's management comparison uses the separate twelve-month sensitivity table in its 10-Q. After a new period arrives, an older management benchmark is omitted.
 
 ## Calculations and interpretation
@@ -92,12 +98,14 @@ For an independent filing check, select SoFi, Happen as the sole peer, a flat ma
 
 Each bank's first test requires three prior quarterly changes with matching bank and market data. With each additional quarter, the model refits on earlier changes, holds the prior balance sheet fixed, and estimates the next margin using the quarter's observed SOFR and two-year Treasury moves. A missing market observation rules out a test across that gap. We construct the **no-change benchmark** by taking each bank’s previous-quarter net interest margin from the filing data and using that exact value as the estimate for the next quarter. We use the reported margin when available and calculate it from filing inputs for Goldman Sachs, Morgan Stanley and reconstructed fourth quarters. We calculate each method’s score by averaging its absolute differences from the actual margins, in basis points. Lower scores indicate closer estimates. Scores recalculate whenever the dashboard loads updated histories.
 
-The saved panel covers 11 test quarters per bank from Q1 2024 through Q3 2026, including reconstructed fourth quarters. Holding the prior margin steady generally produced smaller historical errors. Under **History → Historical margin tests**, the bank-by-bank table shows the mean absolute error for both methods. The four-quarter pricing scenarios measure sensitivity to the rate path and balance sheet you choose.
+The original panel covers 11 test quarters per bank from Q1 2024 through Q3 2026, or 176 comparisons. SoFi’s mean absolute error was **9.9 bp** using the rate model and **14.5 bp** using its prior margin. For the other banks, carrying the previous margin forward was closer on average for each bank. These errors measure one-quarter estimates given the market moves that actually occurred. The four-quarter scenarios have a different horizon, and the filing-based break-even cost and yield are calculated directly. [History and bank-by-bank results](https://rebecahechtman.github.io/deposit-pricing-lab/#/history/validation)
 
-With Node.js 18 or newer, run:
+From the project folder, run the filing and market-data audit, the scenario and historical model checks, and the updater tests.
 
 ```sh
+python3 scripts/verify_bank_history.py
 node scripts/check-model.cjs
+python3 tests/test_refresh.py
 ```
 
-The checks cover the flat-rate reconciliation, tighter margin targets, the dollar value of the rate ceiling, historical validation timing, and behavior with limited historical data. Run `python3 tests/test_refresh.py` to replay source changes and failures privately using the included filing evidence. Company refreshers and the market series importer are in scripts/.
+The audit checks the source panel, fourth-quarter reconstructions and FRED quarterly averages. The model checks cover flat-rate reconciliation, tighter margin targets, peer matching, four-quarter sensitivities, historical validation timing and limited historical data. The updater tests replay source changes and failures using the included filing evidence.
