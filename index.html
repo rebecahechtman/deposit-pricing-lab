@@ -141,7 +141,7 @@
               <summary id="peer-count"></summary>
               <div id="peer-table"></div>
             </details>
-            <p class="card-action"><a href="#/scenario">Use these peers in a pricing scenario →</a></p>
+            <p class="card-action"><a href="#/scenario/match-peers">Test matching these peers’ average rate →</a></p>
           </div>
         </section>
         <section id="scenario" class="page-section" data-view="scenario" hidden aria-labelledby="scenario-title">
@@ -340,7 +340,7 @@
             <p class="example-value">$2.5 million</p>
             <p>That’s the extra annual interest a bank would pay if it raised its rate by 0.25 percentage points across $1 billion of interest-bearing deposits and kept that balance for a year.</p>
             <p>Choose a bank and a peer deposit rate to see the annual cost of matching it.</p>
-            <p class="card-action"><a href="#/scenario">Try matching a peer rate →</a></p>
+            <p class="card-action"><a href="#/scenario/match-peers">Try matching a peer rate →</a></p>
           </section>
           <section class="research-card">
             <h2>How much more would the bank need to earn to keep its margin?</h2>
@@ -351,7 +351,7 @@
           </section>
         </div>
         <h2 class="sources-heading">About the data</h2>
-        <p class="about-sources">Banks report their average rate across interest-bearing deposits in SEC filings and earnings releases. Each peer gets equal weight in the latest quarter they all reported. Market inputs are quarterly averages of SOFR and the two-year U.S. Treasury yield from FRED.</p>
+        <p class="about-sources">We take average deposit rates from company filings and earnings releases in SEC EDGAR. Where a quarterly rate is missing, we calculate it from disclosed balances, interest expense or product-level rates. Each peer gets equal weight in the latest quarter they all reported. Market inputs are quarterly averages of SOFR and the two-year U.S. Treasury yield from FRED.</p>
         <div class="about-links"><a href="#/method">Explore the method and sources</a><a href="README.md" download="README.md">Download the full README</a></div>
       </section>
     </main>

@@ -65,7 +65,7 @@
       '<th scope="col">Deposit cost / earning assets</th><th scope="col">Other funding cost / earning assets</th>' +
       '<th scope="col">Reported net interest margin</th><th scope="col">Margin decline if deposit rate rises 25 bp</th></tr></thead>' +
       '<tbody>' + rows + '</tbody></table></div>' +
-      '<p>For each lender, subtract deposit and other funding costs from asset yield to approximate its net interest margin. Each figure uses average earning assets as its denominator.</p>' + example +
+      '<p>The rate paid on deposits measures interest per dollar of interest-bearing deposits. To explain the margin, use the two cost columns expressed per dollar of average earning assets. Subtract both from asset yield to approximate net interest margin.</p>' + example +
       '<p>The last column estimates the annual margin decline if the lender pays 0.25 percentage points more on every interest-bearing deposit. It equals 25 basis points multiplied by average interest-bearing deposits divided by average earning assets, holding balances, asset yields and other funding costs fixed.</p>' +
       '<p class="fieldnote-sources">Each lender’s reported yield annualizes its quarterly expenses. Rounding can affect the sum. Ally includes automotive operating leases in earning assets. Sallie Mae’s deposit rate weights its brokered and retail deposit rates by balance. Net interest margin is measured before credit losses and operating expenses.</p>';
   }

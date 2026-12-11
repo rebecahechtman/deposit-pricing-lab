@@ -49,6 +49,7 @@
     if (anchor?.id === "fieldnote") document.getElementById("case-example").open = true;
     current = route;
     if (route === "scenario/sofi-happen") window.dispatchEvent(new CustomEvent("sofi-happen-case"));
+    if (route === "scenario/match-peers") window.dispatchEvent(new CustomEvent("match-peer-pricing"));
     window.dispatchEvent(new CustomEvent("pricing-page", { detail: page }));
     if (focus) {
       const el = anchor || heading;

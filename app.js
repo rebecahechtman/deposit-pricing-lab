@@ -795,7 +795,7 @@
     const {base, targetNim} = result;
     $("sensitivity-context").textContent = "Match the " + pct(peerQuote.average) + " peer rate (" + quarter(peerQuote.period) +
       ") on " + bankName(getBank()) + "’s " + money(base.deposits) + " of interest-bearing deposits (" + quarter(base.period) +
-      "). Both changes below apply immediately for one year, with balances fixed. Other funding means borrowing outside deposits.";
+      "). These two inputs set the bank’s rates for the full year in this calculation. Balances stay fixed. Other funding means borrowing outside deposits. The market scenarios below use the bank’s historical sensitivities.";
     const assetMove = $("asset-move").valueAsNumber;
     const fundingMove = $("funding-move").valueAsNumber;
     const output = $("direct-result");
@@ -1043,6 +1043,7 @@
       });
     }
     for (const id of ["asset-move", "funding-move"]) $(id).addEventListener("input", showDirectSensitivity);
+    window.addEventListener("match-peer-pricing", () => { matchingPeers = true; });
     window.addEventListener("sofi-happen-case", () => {
       if (!banks.some(b => b.id === "sofi") || !banks.some(b => b.id === "happen")) return;
       $("bank").value = "sofi";
