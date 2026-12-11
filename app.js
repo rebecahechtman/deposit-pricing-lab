@@ -585,6 +585,7 @@
     return parts.join(" · ");
   }
   function showSourceStatus() {
+    showDisclosureSources();
     const records = data.refresh?.sources || {};
     const statuses = {ok: "Checked", error: "Using saved data", "contact-required": "SEC contact needed"};
     function row(id, name, observation) {
@@ -671,36 +672,42 @@
       '<p class="case-sources">' + link(shared.source, "SoFi filing") + ' · ' + link(peer.source, "Happen filing") + '</p>';
   }
 
-  function modelNotes(r) {
-    const f = r.fit,
-      b = getBank(),
-      m = data.markets || {},
-      label = bankName(b),
-      q = r.base;
-    const directRates = [
-      link(
-        m.sources?.sofr ||
-          "https://www.newyorkfed.org/markets/reference-rates/sofr",
-        "Secured Overnight Financing Rate",
-      ),
-      link(
-        m.sources?.twoYear ||
-          "https://home.treasury.gov/resource-center/data-chart-center/interest-rates",
-        "Two-year Treasury yield",
-      ),
+  function showDisclosureSources() {
+    const markets = data.markets?.sources || {};
+    const marketLinks = [
+      link(markets.sofr || "https://fred.stlouisfed.org/series/SOFR", "Secured Overnight Financing Rate"),
+      link(markets.twoYear || "https://fred.stlouisfed.org/series/DGS2", "Two-year Treasury yield"),
     ];
-    const sources = ordered(b.quarters)
-      .slice()
-      .reverse()
-      .filter(
-        (v, i, arr) =>
-          v.source && arr.findIndex((x) => x.source === v.source) === i,
-      );
+    $("market-source-links").innerHTML = marketLinks.map(a => "<li>" + a + "</li>").join("");
+
+    const entries = [];
+    const banks = [...data.banks].sort((a, b) => bankName(a).localeCompare(bankName(b)));
+    for (const bank of banks) {
+      const filings = ordered(bank.quarters).reverse().filter(row => url(row.source));
+      if (!filings.length) continue;
+      const [latest, ...earlier] = filings;
+      const name = bankName(bank);
+      const latestLink = link(latest.source, name + " · " + quarter(latest.period) + " disclosure");
+      const olderLinks = earlier.map(row => "<li>" + link(row.source, quarter(row.period)) + "</li>").join("");
+      const archive = olderLinks ? '<details><summary>Earlier quarters<span class="sr-only"> for ' + esc(name) +
+        '</span></summary><ul class="source-list">' + olderLinks + '</ul></details>' : "";
+      entries.push("<li>" + latestLink + archive + "</li>");
+    }
+    $("company-disclosures").hidden = entries.length === 0;
+    $("company-disclosures-title").textContent = "Historical company disclosures (" + entries.length +
+      (entries.length === 1 ? " bank)" : " banks)");
+    const directory = entries.join("");
+    const list = $("company-filing-list");
+    if (list.innerHTML !== directory) list.innerHTML = directory;
+  }
+
+  function modelNotes(r) {
+    const f = r.fit, label = bankName(getBank()), q = r.base;
     $("method-content").innerHTML =
-      '<div class="method-grid"><div class="method-block"><h3>What the ceiling measures</h3><p>The ceiling is the maximum average cost across the entire interest-bearing deposit portfolio consistent with the selected margin. A product’s advertised APY applies to that product’s eligible balances. Net interest margin reflects interest income less interest expense as a share of average earning assets. Operating costs, fees and credit losses enter profitability separately.</p></div>' +
+      '<div class="method-block"><h3>What the ceiling measures</h3><p>The ceiling is the maximum average cost across the entire interest-bearing deposit portfolio consistent with the selected margin. A product’s advertised APY applies to that product’s eligible balances. Net interest margin reflects interest income less interest expense as a share of average earning assets. Operating costs, fees and credit losses enter profitability separately.</p></div>' +
       '<div class="method-block"><h3>How the rate shock works</h3><p>The starting point is ' +
       esc(quarter(q.period)) +
-      " and its quarterly average benchmarks. Both SOFR and the two-year Treasury yield move in four equal steps. Balances and the funding mix stay fixed at the latest filing. Home shows the latest daily rates for comparison.</p></div>" +
+      " and its quarterly average benchmarks. You choose the total rate move. The scenario applies it to both SOFR and the two-year Treasury yield in four equal steps, holding balances and the funding mix fixed.</p></div>" +
       '<div class="method-block"><h3>How fast rates adjust</h3><p>For a one-percentage-point rise in its benchmark, ' +
       esc(label) + ' has the following modeled rate changes, in percentage points.</p>' +
       '<dl class="sensitivity-values"><div><dt>Asset yield</dt><dd>' + fmt(f.assetBeta) + '</dd></div>' +
@@ -717,36 +724,8 @@
           f.sampleCount +
           " matched quarterly changes. Each sensitivity is fit without an intercept, shrunk toward 0.25 for asset yields, 0.50 for deposits and 0.75 for other funding. The penalty is 0.25 squared percentage points and coefficients are bounded between 0 and 1.5. With fewer than three qualifying changes, the model uses those assumed sensitivities. Other funding needs at least 1% of earning assets in each quarter of a pair to estimate its sensitivity. The model starts from the latest filing-based net interest margin. For Goldman Sachs and Morgan Stanley, we calculate that margin from annualized net interest income and average earning assets. It weights average rates by quarter length and sums interest income net of funding costs across the year.</p>",
       ) +
-      "</div>" +
-      '<div class="method-block"><h3>Data you can verify</h3><ul class="source-list"><li>' +
-      link(q.source, label + " · " + quarter(q.period) + " disclosure") +
-      "</li>" +
-      directRates.map((a) => "<li>" + a + "</li>").join("") +
-      "</ul>" +
-      (sources.length > 1
-        ? details(
-            "Historical company disclosures",
-            '<ul class="source-list">' +
-              sources
-                .map(
-                  (v) =>
-                    "<li>" +
-                    link(
-                      v.source,
-                      quarter(v.period) + " filing or earnings tables",
-                    ) +
-                    "</li>",
-                )
-                .join("") +
-              "</ul>",
-          )
-        : "") +
-      "</div></div>" +
-      '<p class="source-notice">' +
-      esc(freshness()) +
-      " · Company observations through " +
-      esc(quarter(q.period)) +
-      ". Dates on market references are their observation dates. Scenarios reflect your selected assumptions.</p>";
+      "</div>";
+    $("method-source-note").textContent = freshness() + " · " + label + " model inputs through " + quarter(q.period) + ".";
   }
   function showMatchedPricing(r) {
     if (!peerQuote) {
@@ -924,6 +903,7 @@
       $("path-figure").hidden = true;
       $("management-test").replaceChildren();
       $("method-content").innerHTML = "";
+      $("method-source-note").textContent = "";
       result = null;
       return;
     }

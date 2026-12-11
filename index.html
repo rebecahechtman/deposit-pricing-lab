@@ -304,7 +304,18 @@
             </header>
             <div class="bank-controls-slot"></div>
           </div>
-          <div id="method-content"></div>
+          <div class="method-grid">
+            <div id="method-content"></div>
+            <section class="method-block" aria-labelledby="data-sources-title">
+              <h3 id="data-sources-title">Data you can verify</h3>
+              <ul id="market-source-links" class="source-list"></ul>
+              <details id="company-disclosures" hidden>
+                <summary id="company-disclosures-title">Historical company disclosures</summary>
+                <ul id="company-filing-list" class="company-filing-list"></ul>
+              </details>
+            </section>
+          </div>
+          <p id="method-source-note" class="source-notice"></p>
           <details class="case-details">
             <summary>Check filing and market-data dates</summary>
             <p id="refresh-description"></p>

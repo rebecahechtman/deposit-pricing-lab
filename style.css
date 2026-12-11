@@ -745,6 +745,13 @@ footer {
   overflow: hidden;
   white-space: nowrap;
 }
+#method-content { display: contents; }
+.company-filing-list { margin: .65rem 0 0; padding: 0; list-style: none; }
+.company-filing-list > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 5px 12px; padding: .55rem 0; border-top: 1px solid var(--line); font-size: .87rem; }
+.method-block .company-filing-list details { margin: 0; }
+@media (max-width: 480px) {
+  .company-filing-list > li { grid-template-columns: minmax(0, 1fr); }
+}
 .source-list {
   margin: 0.3rem 0;
   padding-left: 1.1rem;
