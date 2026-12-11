@@ -1310,7 +1310,7 @@ tbody tr:hover { background: #f4f7fc; }
   gap: 8px 16px;
   margin-bottom: 18px;
 }
-.period, .research-card .score-label { color: var(--muted); font-size: .83rem; font-weight: 600; }
+.period { color: var(--muted); font-size: .83rem; font-weight: 600; }
 .peer-metrics > div { padding: 0 16px; border-left: 1px solid var(--line); }
 .peer-metrics > div:first-child { padding-left: 0; border-left: 0; }
 #peer-gap { color: var(--teal); }
@@ -1336,10 +1336,6 @@ tbody tr:hover { background: #f4f7fc; }
 .sensitivity-values dt { font-size: .8rem; color: var(--muted); }
 .sensitivity-values dd { margin: 0; font-size: 1.65rem; font-weight: 620; font-variant-numeric: tabular-nums; color: var(--teal); }
 #about .example-value { font-size: clamp(2.15rem, 3.8vw, 3.4rem); color: var(--teal); font-weight: 650; letter-spacing: -.055em; line-height: 1.1; margin-top: 18px; }
-#about-scores { margin-top: 16px; }
-#about-scores table { margin-block: 6px; }
-#about-scores th { white-space: normal; }
-#about-scores .score-note { font-size: .83rem; color: var(--muted); }
 #about .sources-heading { margin: var(--page-gap) 0 8px; font-size: 1.35rem; }
 
 @media (max-width: 760px) {
@@ -1355,7 +1351,6 @@ tbody tr:hover { background: #f4f7fc; }
 }
 @media (max-width: 420px) {
   .page-mast .control { grid-template-columns: minmax(0, 1fr); gap: 4px; }
-  #about-scores :is(th, td) { padding: .45rem .3rem; }
   .scenario-inputs .shock-control { display: flex; grid-column: auto; }
 }
 

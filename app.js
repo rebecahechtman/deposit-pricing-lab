@@ -502,59 +502,15 @@
   function updateBacktests() {
     backtests.clear();
     const rows = [];
-    const groups = {model: [], baseline: [], tie: []};
     for (const bank of data.banks) {
       const v = window.PricingModel.backtest(bank, data.markets);
       backtests.set(bank.id, v);
-      if (v.sampleCount) groups[v.winner].push({name: bankName(bank), test: v});
       rows.push([esc(bankName(bank)), esc(testWindow(v)), v.sampleCount, bp(v.maeBp),
         bp(v.baselineMaeBp), v.sampleCount ? signed(v.maeBp - v.baselineMaeBp, 1) + " bp" : "—",
         winnerLabels[v.winner] || "Insufficient data"]);
     }
-    const scored = [...backtests.values()].filter(v => v.sampleCount);
-    const modelWins = groups.model.length;
-    const baselineWins = groups.baseline.length;
-    const ties = groups.tie.length;
-    const scoreRows = [];
-    const groupLabels = {model: "Rate model closer", baseline: "Benchmark closer", tie: "Equal error"};
-    for (const [key, group] of Object.entries(groups)) {
-      if (!group.length) continue;
-      const modelMean = group.reduce((sum, bank) => sum + bank.test.maeBp, 0) / group.length;
-      const priorMean = group.reduce((sum, bank) => sum + bank.test.baselineMaeBp, 0) / group.length;
-      const label = group.length === 1 ? group[0].name : groupLabels[key] + " (" + group.length + " banks)";
-      scoreRows.push([esc(label), bp(modelMean), bp(priorMean)]);
-      if (key === "baseline" && group.length > 1) {
-        const sorted = [...group].sort((a, b) => a.test.maeBp - b.test.maeBp);
-        const low = sorted[0], high = last(sorted);
-        $("about-error-size").textContent = "Among these " + group.length + " banks, the no-change benchmark had a lower average error by " +
-          bp(modelMean - priorMean) + ". The model’s error ranged from " + bp(low.test.maeBp) + " at " +
-          low.name + " to " + bp(high.test.maeBp) + " at " + high.name + ".";
-      }
-    }
-    let finding = "More overlapping bank and market observations are needed to score a quarter.";
-    if (scored.length) {
-      finding = "The no-change benchmark gave a closer estimate for " + baselineWins + " of " + scored.length + " banks. ";
-      if (modelWins === 1) {
-        const {name, test} = groups.model[0];
-        finding += "The rate model was closer for " + name + " across " + test.sampleCount +
-          (test.sampleCount === 1 ? " test quarter" : " test quarters") + " (" + testWindow(test) + ").";
-      } else {
-        finding += "The rate model was closer for " + modelWins + ".";
-      }
-      if (ties) finding += " The methods tied for " + ties + ".";
-    }
-    $("about-result").textContent = finding;
-    $("about-error-detail").hidden = baselineWins < 2;
-    $("about-scores").innerHTML = scoreRows.length ? '<p class="score-label">Mean absolute error · lower is better</p>' +
-      table(["Bank or group", "Rate model", "No-change benchmark"], scoreRows, "One-quarter margin estimates using realized market rates") +
-      '<p class="score-note">Each bank has equal weight. The test uses the market moves that actually occurred.</p>' : "";
-    const totals = scored.length
-      ? '<p>The rate model had lower average error for <b>' + modelWins + '</b> of ' + scored.length +
-        ' banks. The no-change benchmark did better for <b>' + baselineWins + '</b>. ' +
-        (ties ? 'The methods tied for ' + ties + '.' : '') + '</p>'
-      : '<p>No bank has enough overlapping quarters to score yet.</p>';
     $("bank-tests").innerHTML = details("Compare accuracy across all " + rows.length + " banks",
-      totals + table(["Bank", "Test period", "Quarters", "Model error", "Benchmark error", "Model − benchmark error", "Lower error"],
+      table(["Bank", "Test period", "Quarters", "Model error", "Benchmark error", "Model − benchmark error", "Lower error"],
         rows, "One-quarter mean absolute error. A positive gap favors the no-change benchmark. Gaps use unrounded errors."));
   }
 
